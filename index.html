@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerNav AI | Strategic Skilling</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="brand-text-wrapper">
+                    <span class="brand-main">CAREER<span style="color:#8b5cf6;">NAV</span></span>
+                    <span class="brand-sub">AI Ecosystem</span>
+                </div>
+            </div>
+            <div class="nav-center-menu">
+                <div class="nav-link-item active" onclick="navigateTo('home')" id="nav-btn-home"><i class="fas fa-satellite-dish"></i> Operations</div>
+                <div class="nav-link-item" onclick="navigateTo('assessment')" id="nav-btn-assessment"><i class="fas fa-crosshairs"></i> Deep Profile</div>
+                <div class="nav-link-item" onclick="navigateTo('profile')" id="nav-btn-profile"><i class="fas fa-user-astronaut"></i> Identity</div>
+                <div class="nav-link-item" onclick="navigateTo('ledger')" id="nav-btn-ledger"><i class="fas fa-history"></i> Activity</div>
+            </div>
+            <div class="nav-user-profile">
+                <div class="user-details">
+                    <span class="user-primary-name" id="nav-user-name">Loading...</span>
+                    <span class="user-secondary-role" id="nav-target-role">Unassigned Trajectory</span>
+                </div>
+                <div class="user-avatar-hex" id="nav-avatar">?</div>
+                <i class="fas fa-power-off" style="color:var(--text-p); cursor:pointer; margin-left:10px; transition:0.3s;" onclick="logout()" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-p)'" title="Terminate Session"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- Splash / Welcome Panel -->
+        <div id="page-home" class="view-panel active">
+            <div class="hero-v5">
+                <div class="hero-v5-content">
+                    <div class="hero-pill"><i class="fas fa-bolt"></i> NSQF Compliant AI Engine Active</div>
+                    <h1>Synthesize your <br><span class="accent-text">Career Potential.</span></h1>
+                    <p>CareerNav evaluates your professional genome against industry benchmarks. Upload your credentials, specify your target, and deploy a hyper-personalized roadmap designed to bridge your skill gaps.</p>
+                    <button class="btn-hero-primary" onclick="navigateTo('assessment')">Initialize Profiling <i class="fas fa-arrow-right" style="margin-left:8px;"></i></button>
+                </div>
+                <!-- Interactive visuals or chart container -->
+                <div style="position:relative; height:400px; display:flex; align-items:center; justify-content:center;">
+                    <div class="visual-blob"></div>
+                    <div style="z-index:10; background:rgba(24,24,27,0.8); backdrop-filter:blur(24px); border:1px solid rgba(255,255,255,0.1); padding:40px; border-radius:24px; box-shadow:0 30px 60px rgba(0,0,0,0.6); text-align:center;">
+                        <i class="fas fa-microchip" style="font-size:4rem; color:#8b5cf6; margin-bottom:20px;"></i>
+                        <h3 style="font-size:1.5rem; margin-bottom:10px;">Awaiting Data Injection</h3>
+                        <p style="color:#a1a1aa; font-size:0.95rem;">System ready to process resume protocols.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Panel -->
+        <div id="page-dashboard" class="view-panel">
+            <div class="dashboard-v5-layout">
+                <div>
+                    <div class="roadmap-v5-header">
+                        <div>
+                            <h2 style="font-size:2.8rem; margin-bottom:5px; font-weight:800;">Strategic <span class="accent-text">Roadmap</span></h2>
+                            <p>AI-generated curriculum mapped directly to your skill deficits.</p>
+                        </div>
+                    </div>
+                    <!-- Dynamically populated milestones -->
+                    <div id="master-roadmap-container"></div>
+                </div>
+                
+                <div>
+                    <!-- Match Score Metric -->
+                    <div class="metric-card-v5 p-accent">
+                        <span><i class="fas fa-fingerprint"></i> AI Profile Match Score</span>
+                        <h2 id="ai-match-perc">0%</h2>
+                        <div class="m-progress-track">
+                            <div class="m-progress-fill" id="dashboard-progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <p style="margin-top:15px; font-size:0.9rem;">Calculated baseline against target trajectory.</p>
+                    </div>
+
+                    <!-- Missing Skills -->
+                    <div class="metric-card-v5" style="border-top: 4px solid #8b5cf6;">
+                        <h3 style="font-size:1.3rem; margin-bottom:20px; color:white;"><i class="fas fa-exclamation-triangle" style="color:#f59e0b; margin-right:8px;"></i> Critical Skill Deficits</h3>
+                        <div id="missing-skills-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment / Profiling Panel -->
+        <div id="page-assessment" class="view-panel">
+            <div class="section-title-block">
+                <h2>Deep Profile <span class="accent-text">Analysis</span></h2>
+                <p style="margin-top:15px; max-width:600px; margin-left:auto; margin-right:auto;">Supply your professional evidence. Our semantic engine will benchmark your history against the rigorous topological requirements of your selected outcome.</p>
+            </div>
+            
+            <div class="form-card-v5">
+                <form id="skilling-form">
+                    <div class="form-field-v5">
+                        <label><i class="fas fa-bullseye"></i> Target Professional Trajectory</label>
+                        <select id="career-select" class="custom-select" required>
+                            <option value="Data Scientist">Data Scientist</option>
+                            <option value="Data Engineer">Data Engineer</option>
+                            <option value="Prompt Engineer">Prompt Engineer</option>
+                            <option value="Cloud Architect">Cloud Solutions Architect</option>
+                            <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                            <option value="Full Stack Developer">Full Stack Developer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field-v5" style="margin-top:40px;">
+                        <label><i class="fas fa-file-pdf"></i> Upload Professional History (Resume)</label>
+                        <div class="file-upload-wrapper" id="resume-dropzone" onclick="document.getElementById('resume-upload').click()">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <div class="upload-text">Click to browse or drag PDF here.</div>
+                            <div id="file-name-display"></div>
+                        </div>
+                        <input type="file" id="resume-upload" accept=".pdf" class="hidden">
+                    </div>
+
+                    <button type="submit" class="btn-submit-v5" id="btn-generate-path" style="margin-top:50px;">
+                        <i class="fas fa-cogs"></i> Synthesize AI Path
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Identity / Profile Panel -->
+        <div id="page-profile" class="view-panel">
+            <div class="section-title-block">
+                <h2>Entity <span class="accent-text">Identity</span></h2>
+                <p>Manage your core trajectory parameters and professional evidence files.</p>
+            </div>
+            
+            <form id="profile-update-form" class="dashboard-v5-layout" style="align-items:start;">
+                <!-- Left: Identity Inputs -->
+                <div class="form-card-v5" style="padding:40px;">
+                    <div style="display:flex; align-items:center; margin-bottom:25px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:15px;">
+                        <div class="profile-avatar-large" id="profile-page-avatar" style="width:50px; height:50px; font-size:1.5rem; margin-right:15px; display:flex; align-items:center; justify-content:center;">?</div>
+                        <h3 style="color:white; margin:0;"><i class="fas fa-user-edit" style="color:#8b5cf6;"></i> Identity Parameters</h3>
+                    </div>
+                    
+                    <div class="form-field-v5">
+                        <label>Designation (Name)</label>
+                        <input type="text" id="edit-username" class="custom-input" required>
+                    </div>
+                    
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px;">
+                        <div class="form-field-v5">
+                            <label>Secure Line (Mobile)</label>
+                            <input type="text" id="edit-mobile" class="custom-input" required>
+                        </div>
+                        <div class="form-field-v5">
+                            <label>Academic Standing</label>
+                            <select id="edit-edu" class="custom-select" required>
+                                <option value="Bachelors">Bachelors</option>
+                                <option value="Masters">Masters</option>
+                                <option value="PhD">PhD</option>
+                                <option value="Diploma">Diploma</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-field-v5" style="margin-top:20px;">
+                        <label>Institution Base</label>
+                        <input type="text" id="edit-college" class="custom-input" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit-v5" style="margin-top:30px;" id="btn-update-profile">
+                        <i class="fas fa-sync-alt"></i> Synchronize Identity
+                    </button>
+                    <div id="profile-update-msg" style="margin-top:15px; font-size:0.9rem; font-weight:bold;"></div>
+                </div>
+                
+                <!-- Right: Professional Evidence (Resume) -->
+                <div>
+                    <div class="metric-card-v5 p-accent" style="margin-bottom:20px;">
+                        <span><i class="fas fa-file-contract"></i> Active Evidence</span>
+                        <h2 style="font-size:1.1rem; margin-top:10px; word-break:break-all; line-height:1.4;" id="active-resume-name">No Document Secured</h2>
+                        <a id="download-resume-btn" href="#" target="_blank" class="hidden" style="display:inline-block; margin-top:15px; padding:10px 20px; background:rgba(255,255,255,0.2); backdrop-filter:blur(10px); border-radius:8px; color:white; text-decoration:none; font-size:0.9rem; font-weight:600; box-shadow:0 10px 20px rgba(0,0,0,0.2); transition:0.3s;"><i class="fas fa-download"></i> Retrieve Document</a>
+                    </div>
+                    
+                    <div class="form-card-v5" style="padding:30px;">
+                        <h3 style="margin-bottom:15px; color:white; font-size:1.1rem;"><i class="fas fa-upload" style="color:#f59e0b;"></i> Overwrite Evidence</h3>
+                        <p style="color:#a1a1aa; font-size:0.85rem; margin-bottom:20px;">Deploy a new PDF resume here to update your professional genome analysis.</p>
+                        <div class="form-field-v5">
+                            <div class="file-upload-wrapper" id="profile-resume-dropzone" onclick="document.getElementById('edit-resume-upload').click()" style="padding:30px 10px; min-height:140px;">
+                                <i class="fas fa-file-invoice" style="font-size:2.5rem; color:#6366f1; margin-bottom:15px;"></i>
+                                <div class="upload-text" style="font-size:0.9rem;">Click to inject new PDF document.</div>
+                                <div id="edit-file-name-display" style="margin-top:10px; font-weight:bold; color:var(--success);"></div>
+                            </div>
+                            <input type="file" id="edit-resume-upload" accept=".pdf" class="hidden">
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Ledger/Activity Panel -->
+        <div id="page-ledger" class="view-panel">
+            <div class="section-title-block">
+                <h2>Activity & <span class="accent-text">My Paths</span></h2>
+                <p>Access your securely stored historical AI analyses and learning trajectories.</p>
+            </div>
+            <div id="historical-paths-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(350px, 1fr)); gap:25px; max-width:1200px; margin:auto;">
+                <div style="text-align:center; color:#a1a1aa; grid-column: 1 / -1; padding:50px;">
+                    <i class="fas fa-history" style="font-size:3rem; margin-bottom:15px; opacity:0.5;"></i>
+                    <p>No historical paths detected. Deploy a new resume profile to generate one.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- AI Loading Overlay -->
+    <div id="ai-loading-overlay" class="hidden" style="position:fixed; inset:0; background:rgba(9,9,11,0.9); z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <i class="fas fa-brain fa-bounce" style="font-size:5rem; color:#8b5cf6; margin-bottom:30px; filter:drop-shadow(0 0 20px rgba(139,92,246,0.5));"></i>
+        <h2 style="font-size:2rem; font-weight:800; color:white; letter-spacing:1px;">Neural Engine Compiling</h2>
+        <p style="color:#a1a1aa; font-size:1.1rem; margin-top:10px;">Parsing genome against <span id="loading-role-text" style="color:#c4b5fd; font-weight:bold;">Trajectory</span> metrics...</p>
+    </div>
+
+    <!-- Right Drawer for Chapter Details -->
+    <div id="detail-drawer" class="drawer hidden">
+        <div class="drawer-overlay" onclick="closeDrawer()"></div>
+        <div class="drawer-content">
+            <div class="drawer-header-v6">
+                <div>
+                    <h3 id="drawer-title">Module Interface</h3>
+                    <div class="nsqf-badge" id="drawer-nsqf" style="display:inline-block; margin-top:10px;">Level</div>
+                </div>
+                <button class="chat-close" onclick="closeDrawer()"><i class="fas fa-times"></i></button>
+            </div>
+            <div style="flex:1; overflow-y:auto; padding-right:10px;" id="drawer-topics-container">
+            </div>
+        </div>
+    </div>
+
+    <!-- Omni-present Chat Trigger -->
+    <div class="chat-trigger-v5" onclick="toggleChat()">
+        <i class="fas fa-robot"></i> AI Consul
+    </div>
+
+    <!-- Chat UI -->
+    <div id="chat-ui" class="chat-ui-v5 hidden">
+        <div class="chat-ui-header">
+            <i class="fas fa-network-wired" style="color:#c4b5fd; margin-right:10px;"></i> Neural Assistant
+            <i class="fas fa-times" style="float:right; cursor:pointer; opacity:0.6;" onclick="toggleChat()"></i>
+        </div>
+        <div class="chat-ui-body" id="chat-body">
+            <div style="text-align:center; padding:20px; color:#a1a1aa; font-size:0.9rem;">
+                Strategic interface active. Ask for clarification on roadmap vectors.
+            </div>
+        </div>
+        <div class="chat-ui-footer">
+            <input type="text" id="chat-inp" placeholder="Transmit query..." onkeypress="if(event.key==='Enter') sendChat()">
+            <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
